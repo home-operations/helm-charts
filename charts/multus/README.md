@@ -34,7 +34,7 @@ helm show crds oci://ghcr.io/home-operations/charts/multus | kubectl apply --ser
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | home-operations | <contact@home-operations.com> |  |
 
