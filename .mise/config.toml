@@ -12,7 +12,7 @@ lefthook = "2.3.3"
 vendir = "0.47.0"
 yq = "4.55.1"
 zizmor = "1.33.1"
-"aqua:dadav/helm-schema" = "0.24.0"
+"aqua:dadav/helm-schema" = "0.25.0"
 
 [tasks.crds]
 description = "Sync the vendored upstream CRDs (vendir) and re-derive per-chart CRD files"
