@@ -59,7 +59,7 @@ Kubernetes: `>=1.25.0-0`
 | controller.leaderElection.enabled | bool | `true` | Enable leader election (required to run more than one replica). The default probes hit /healthz/leader-election, which only exists while leader election is on; override livenessProbe/readinessProbe when disabling this. |
 | controller.metrics.annotations | object | `{}` | Annotations for the metrics Service. |
 | controller.metrics.port | int | `8080` | Operational port: /metrics plus the leader-election health check (plain HTTP; always on; restrict with a NetworkPolicy rather than disabling). |
-| controller.verbosity | int | `2` |  |
+| controller.verbosity | int | `2` | Log verbosity (klog --v level). |
 | controller.volumeGroupSnapshots | bool | `true` | Enable the CSIVolumeGroupSnapshot feature gate (VolumeGroupSnapshot support). |
 | env | list | `[]` | Extra environment variables passed to the container. |
 | fullnameOverride | string | `""` | Override the full release name. |
