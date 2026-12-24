@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4](https://github.com/home-operations/helm-charts/compare/snapshot-controller-0.1.3...snapshot-controller-0.1.4) (2026-12-24)
+
+
+### Miscellaneous Chores
+
+* **mise:** update tool helm-docs (1.14.2 → 1.15.0) ([#135](https://github.com/home-operations/helm-charts/issues/135)) ([7bf4071](https://github.com/home-operations/helm-charts/commit/7bf40710c34eb04192f563525270c5883194c631))
+* **mise:** update tool helm-docs (1.16.0 → 1.16.1) ([#157](https://github.com/home-operations/helm-charts/issues/157)) ([65d1e91](https://github.com/home-operations/helm-charts/commit/65d1e91b06584ea0719e044ba44ff88e0ed0102c))
+
 ## [0.1.3](https://github.com/home-operations/helm-charts/compare/snapshot-controller-0.1.2...snapshot-controller-0.1.3) (2026-11-28)
 
 
