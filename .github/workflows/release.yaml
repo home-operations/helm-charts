@@ -57,6 +57,8 @@ jobs:
       # crds-check fails if the fresh vendor no longer matches the committed
       # vendir.lock.yml, so a moved upstream ref cannot ship CRDs CI never saw.
       - name: Vendor upstream CRDs
+        env:
+          CHARTS: charts/${{ steps.parse.outputs.chart }}
         run: mise run crds-check
 
       - name: Package Helm chart

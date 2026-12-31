@@ -1,4 +1,6 @@
-# Vendoring machinery; not part of the packaged chart
+# Repo tooling; not part of the packaged chart
 vendir.yml
 vendir.lock.yml
 .vendor/
+.gitignore
+ci/
