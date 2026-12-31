@@ -97,11 +97,13 @@ priorityClassName: system-node-critical
 # -- Node selector for pod scheduling.
 nodeSelector: {}
 
-# -- Tolerations for pod scheduling (defaults keep the DaemonSet on
-# critical-addons-only nodes).
+# -- Tolerations for pod scheduling (defaults run the DaemonSet on every node,
+# including tainted ones).
 tolerations:
-  - key: CriticalAddonsOnly
-    operator: Exists
+  - operator: Exists
+    effect: NoSchedule
+  - operator: Exists
+    effect: NoExecute
 
 # -- Affinity rules for pod scheduling.
 affinity: {}

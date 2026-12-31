@@ -79,7 +79,7 @@ Kubernetes: `>=1.25.0-0`
 | serviceAccount.automount | bool | `true` | Automount the API token (on by default: the entrypoint generates a kubeconfig from it for the CNI plugin). |
 | serviceAccount.create | bool | `true` | Create a ServiceAccount. |
 | serviceAccount.name | string | `""` | ServiceAccount name; generated from the release name if empty. |
-| tolerations | list | `[{"key":"CriticalAddonsOnly","operator":"Exists"}]` | Tolerations for pod scheduling (defaults keep the DaemonSet on critical-addons-only nodes). |
+| tolerations | list | `[{"effect":"NoSchedule","operator":"Exists"},{"effect":"NoExecute","operator":"Exists"}]` | Tolerations for pod scheduling (defaults run the DaemonSet on every node, including tainted ones). |
 
 ---
 

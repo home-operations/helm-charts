@@ -266,14 +266,30 @@
       "type": "object"
     },
     "tolerations": {
-      "description": "Tolerations for pod scheduling (defaults keep the DaemonSet on\ncritical-addons-only nodes).",
+      "description": "Tolerations for pod scheduling (defaults run the DaemonSet on every node,\nincluding tainted ones).",
       "items": {
         "anyOf": [
           {
             "properties": {
-              "key": {
-                "default": "CriticalAddonsOnly",
-                "title": "key",
+              "effect": {
+                "default": "NoSchedule",
+                "title": "effect",
+                "type": "string"
+              },
+              "operator": {
+                "default": "Exists",
+                "title": "operator",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "effect": {
+                "default": "NoExecute",
+                "title": "effect",
                 "type": "string"
               },
               "operator": {
