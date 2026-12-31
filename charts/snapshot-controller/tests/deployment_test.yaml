@@ -35,6 +35,9 @@ tests:
       - notContains:
           path: spec.template.spec.containers[0].args
           content: --feature-gates=CSIVolumeGroupSnapshot=true
+      - notContains:
+          path: spec.template.spec.containers[0].args
+          content: --feature-gates=CSIVolumeGroupSnapshot=false
       - contains:
           path: spec.template.spec.containers[0].args
           content: --http-endpoint=:8080
