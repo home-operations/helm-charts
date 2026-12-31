@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.3](https://github.com/home-operations/helm-charts/compare/multus-0.1.2...multus-0.1.3) (2026-12-31)
+
+
+### Features
+
+* **multus:** tolerate all taints by default ([#166](https://github.com/home-operations/helm-charts/issues/166)) ([2b42f4b](https://github.com/home-operations/helm-charts/commit/2b42f4b4378656df2315149b72d9ab3b693c5c9f))
+
+
+### Code Refactoring
+
+* support charts without vendored CRDs ([#163](https://github.com/home-operations/helm-charts/issues/163)) ([6119fd4](https://github.com/home-operations/helm-charts/commit/6119fd46414aad6962411bd3ae2043624055ec63))
+
+
+### Miscellaneous Chores
+
+* **mise:** update tool helm-docs (1.14.2 → 1.15.0) ([#135](https://github.com/home-operations/helm-charts/issues/135)) ([7bf4071](https://github.com/home-operations/helm-charts/commit/7bf40710c34eb04192f563525270c5883194c631))
+
 ## [0.1.2](https://github.com/home-operations/helm-charts/compare/multus-0.1.1...multus-0.1.2) (2026-11-12)
 
 
