@@ -76,13 +76,15 @@ tests:
           path: spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem
           value: true
 
-  - it: should tolerate CriticalAddonsOnly by default
+  - it: should tolerate all taints by default
     asserts:
-      - contains:
+      - equal:
           path: spec.template.spec.tolerations
-          content:
-            key: CriticalAddonsOnly
-            operator: Exists
+          value:
+            - operator: Exists
+              effect: NoSchedule
+            - operator: Exists
+              effect: NoExecute
 
   - it: should add pod annotations and labels
     set:
