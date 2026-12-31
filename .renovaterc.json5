@@ -17,20 +17,16 @@
       matchFileNames: ["charts/**"],
       groupName: "{{parentDir}} chart",
     },
-    // The vendir git ref and the appVersion image tag track the same upstream
-    // release from different datasources (git tags vs. the container registry),
-    // and the image can lag the tag. Hold the branch until both resolve so the
-    // crds task's ref==appVersion check stays green on Renovate PRs.
     {
       matchFileNames: ["charts/**/vendir.yml", "charts/**/Chart.yaml"],
       groupName: "{{parentDir}} upstream",
-      minimumGroupSize: 2,
     },
-    // Vendir refs are pinned git tags, so the lock sha never moves; the
-    // monthly lock maintenance branch would only sit on the dashboard held by
-    // the minimumGroupSize rule above.
+    // The image can lag the git tag, and the crds task fails while the vendir ref
+    // and appVersion differ. The appVersion bump shares this branch and counts
+    // toward minimumGroupSize. Refs are pinned tags, so the lock sha never moves.
     {
       matchManagers: ["vendir"],
+      minimumGroupSize: 2,
       lockFileMaintenance: { enabled: false },
     },
     // Exempt chart updates from the org prHourlyLimit and create them last,

@@ -7,12 +7,11 @@ Helm charts maintained to home-operations standards, published as OCI artifacts 
 
 A chart belongs here only when **both** conditions hold:
 
-- the application needs special handling a generic chart cannot provide (CRD
-  lifecycle management, vendored upstream manifests, and the like), **and**
-- there is no official upstream chart.
+- there is no official upstream chart, **and**
+- a generic solution such as
+  [app-template](https://github.com/bjw-s-labs/helm-charts) is not a good fit.
 
-Anything else should use its official chart or a generic solution such as
-[app-template](https://github.com/bjw-s-labs/helm-charts).
+Anything else should use its official chart or the generic solution.
 
 ## Charts
 
@@ -62,8 +61,27 @@ changed (via
 repo-wide gates (generated docs, vendir lock) always run. Releases are inherently
 per chart through release-please tags.
 
-Charts ship their CRDs through Helm's native `crds/` directory. The CRD files are
-not committed: `mise run crds` pulls them with [vendir](https://carvel.dev/vendir/)
+### Adding a chart
+
+Every chart needs a `"charts/<chart>": {}` entry under `packages` in
+`release-please-config.json`. The tasks treat all charts the same; anything specific
+to one chart goes in its `ci/` directory (listed in its `.helmignore`). Every file is
+optional, and the scripts must be executable:
+
+| File                   | Used by `mise run` | Purpose                                 |
+| ---------------------- | ------------------ | --------------------------------------- |
+| `ci/crds.sh`           | `crds`             | Post-process the CRDs after vendir sync |
+| `ci/e2e-values.yaml`   | `e2e`              | Values for the test install             |
+| `ci/post-install.sh`   | `e2e`              | Checks while the chart is installed     |
+| `ci/post-uninstall.sh` | `e2e`              | Checks after the chart is uninstalled   |
+
+Vendoring is opt-in: add a `vendir.yml`, plus a `.gitignore` in the chart directory
+that excludes `crds/`.
+
+### Vendored CRDs
+
+Charts that vendor CRDs ship them through Helm's native `crds/` directory. The files
+are not committed: `mise run crds` pulls them with [vendir](https://carvel.dev/vendir/)
 from the upstream ref pinned in each chart's `vendir.yml` (which must match that
 chart's appVersion; the task enforces this), and CI re-pulls them for every test
 run and at release packaging, so a published chart always carries the CRDs

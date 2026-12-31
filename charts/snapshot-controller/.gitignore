@@ -1,0 +1,2 @@
+# CRDs are pulled by `mise run crds`, never committed; vendir.lock.yml pins them
+crds/

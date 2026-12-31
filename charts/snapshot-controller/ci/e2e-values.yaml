@@ -1,0 +1,7 @@
+---
+volumeSnapshotClasses:
+  - name: e2e
+    driver: example.com
+volumeGroupSnapshotClasses:
+  - name: e2e
+    driver: example.com
