@@ -55,8 +55,8 @@ spec:
             - --leader-election-namespace=$(NAMESPACE)
             {{- end }}
             - --http-endpoint=:{{ .Values.controller.metrics.port }}
-            {{- if .Values.controller.volumeGroupSnapshots }}
-            - --feature-gates=CSIVolumeGroupSnapshot=true
+            {{- if not .Values.controller.volumeGroupSnapshots }}
+            - --feature-gates=CSIVolumeGroupSnapshot=false
             {{- end }}
             {{- range .Values.controller.extraArgs }}
             - {{ . }}

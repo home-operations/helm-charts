@@ -24,7 +24,7 @@ tests:
           path: spec.template.spec.containers[0].image
           value: example.com/snapshot-controller:v9.0.0
 
-  - it: should enable leader election and the group snapshot feature gate by default
+  - it: should enable leader election and leave the feature gates at upstream defaults
     asserts:
       - contains:
           path: spec.template.spec.containers[0].args
@@ -32,7 +32,7 @@ tests:
       - contains:
           path: spec.template.spec.containers[0].args
           content: --leader-election-namespace=$(NAMESPACE)
-      - contains:
+      - notContains:
           path: spec.template.spec.containers[0].args
           content: --feature-gates=CSIVolumeGroupSnapshot=true
       - contains:
@@ -50,13 +50,13 @@ tests:
           path: spec.template.spec.containers[0].args
           content: --leader-election-namespace=$(NAMESPACE)
 
-  - it: should drop the feature gate when group snapshots are disabled
+  - it: should turn the feature gate off when group snapshots are disabled
     set:
       controller.volumeGroupSnapshots: false
     asserts:
-      - notContains:
+      - contains:
           path: spec.template.spec.containers[0].args
-          content: --feature-gates=CSIVolumeGroupSnapshot=true
+          content: --feature-gates=CSIVolumeGroupSnapshot=false
 
   - it: should append extraArgs
     set:
